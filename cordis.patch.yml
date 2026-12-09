@@ -1,0 +1,5 @@
+# dsh bundle patch: 把「会话置顶」插进 profile 的层叠栈。
+# 缺这个文件时 bundle 不会 insert，host/client 两半都不会加载（0.1.0 就是这么失效的）。
+- insert:
+    - id: dsh-sticky-question
+      name: 'dsh-sticky-question'

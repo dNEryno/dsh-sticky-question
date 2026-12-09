@@ -1,0 +1,50 @@
+{
+  "name": "dsh-sticky-question",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Pin the current turn's user question to the top of the DSH chat while a long answer scrolls underneath.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "cordis",
+    "chat",
+    "sticky",
+    "conversation",
+    "usability"
+  ],
+  "license": "MIT",
+  "author": "dNEryno",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dNEryno/dsh-sticky-question.git"
+  },
+  "homepage": "https://github.com/dNEryno/dsh-sticky-question#readme",
+  "bugs": {
+    "url": "https://github.com/dNEryno/dsh-sticky-question/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
