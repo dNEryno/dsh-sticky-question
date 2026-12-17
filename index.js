@@ -14,11 +14,13 @@
  * nothing here is allowed to throw into the host: a logging plugin must never
  * be able to break a chat session.
  */
-import { appendFile, mkdir, readFile, rename, stat } from 'node:fs/promises'
+import { appendFile, mkdir, readFile, rename, rm, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 
 export const name = 'dsh-sticky-question'
+
+export const PLUGIN_VERSION = '0.5.1'
 
 /** `connection` is the only service we need; declare it so a missing one is reported, not thrown. */
 export const inject = ['connection']
@@ -47,6 +49,9 @@ async function rotateIfNeeded(file) {
   try {
     const info = await stat(file)
     if (info.size <= LOG_LIMIT_BYTES) return
+    // Windows `rename` refuses an existing target, so drop the old generation
+    // first — otherwise rotation silently stops working and the log grows.
+    await rm(`${file}.1`, { force: true }).catch(() => {})
     await rename(file, `${file}.1`).catch(() => {})
   } catch {
     // Missing file is the normal first-write case.
@@ -99,7 +104,7 @@ export function apply(ctx, config = {}) {
         return { ok: true, value: { logFile, lines } }
       }
       if (endpoint === 'info') {
-        return { ok: true, value: { logFile, channel: CHANNEL, version: '0.2.0' } }
+        return { ok: true, value: { logFile, channel: CHANNEL, version: PLUGIN_VERSION } }
       }
       return { ok: false, error: { code: 'unknown-endpoint', message: String(endpoint) } }
     } catch (error) {

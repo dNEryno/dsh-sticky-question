@@ -1,6 +1,6 @@
 {
   "name": "dsh-sticky-question",
-  "version": "0.2.0",
+  "version": "0.5.1",
   "type": "module",
   "description": "Pin the current turn's user question to the top of the DSH chat while a long answer scrolls underneath.",
   "keywords": [
@@ -48,3 +48,4 @@
     }
   }
 }
+
